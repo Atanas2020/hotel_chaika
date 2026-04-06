@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Семеен Хотел Чайка – Приморско</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --sand: #f0e9dc;
+    --sand-light: #faf7f2;
+    --sea: #2a6b7c;
+    --sea-dark: #1a4a57;
+    --sea-light: #5fa8bc;
+    --gold: #c9a84c;
+    --gold-light: #e8c97a;
+    --text: #1c2b30;
+    --text-muted: #6b7f85;
+    --white: #ffffff;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Jost', sans-serif;
+    background: var(--sand-light);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 22px 5%;
+    transition: background 0.4s, padding 0.4s;
+  }
+  nav.scrolled {
+    background: rgba(26, 74, 87, 0.96);
+    backdrop-filter: blur(10px);
+    padding: 14px 5%;
+  }
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem; font-weight: 600; letter-spacing: 0.04em;
+    color: var(--white); text-decoration: none;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .nav-logo span { color: var(--gold-light); }
+  .nav-links { display: flex; gap: 32px; list-style: none; }
+  .nav-links a {
+    color: rgba(255,255,255,0.85); text-decoration: none;
+    font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase;
+    transition: color 0.3s;
+  }
+  .nav-links a:hover { color: var(--gold-light); }
+  .nav-cta {
+    background: var(--gold); color: var(--white) !important;
+    padding: 9px 22px; border-radius: 2px;
+    font-weight: 500 !important;
+  }
+  .nav-cta:hover { background: var(--gold-light); color: var(--text) !important; }
+
+  /* ── HERO ── */
+  .hero {
+    height: 100vh; position: relative;
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background:
+      linear-gradient(to bottom, rgba(26,74,87,0.55) 0%, rgba(26,74,87,0.2) 50%, rgba(26,74,87,0.7) 100%),
+      url('https://static.pochivka.bg/bgstay.com/images/photos/16/16626/new/vip/pic_16626_24.jpg') center/cover no-repeat;
+    transform: scale(1.05);
+    animation: heroZoom 18s ease-in-out infinite alternate;
+  }
+  @keyframes heroZoom {
+    from { transform: scale(1.05); }
+    to   { transform: scale(1.12); }
+  }
+  .hero-content {
+    position: relative; text-align: center; color: var(--white);
+    padding: 0 20px;
+    animation: fadeUp 1.2s ease both;
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(40px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .hero-label {
+    font-size: 0.72rem; letter-spacing: 0.25em; text-transform: uppercase;
+    color: var(--gold-light); margin-bottom: 18px;
+    display: flex; align-items: center; justify-content: center; gap: 14px;
+  }
+  .hero-label::before, .hero-label::after {
+    content: ''; display: block; width: 40px; height: 1px; background: var(--gold-light);
+  }
+  .hero h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3.2rem, 8vw, 6.5rem);
+    font-weight: 300; line-height: 1.08;
+    letter-spacing: 0.02em;
+    margin-bottom: 10px;
+  }
+  .hero h1 em { font-style: italic; color: var(--gold-light); }
+  .hero-sub {
+    font-size: 1rem; letter-spacing: 0.08em; font-weight: 300;
+    opacity: 0.85; margin-bottom: 40px;
+  }
+  .hero-btns { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--gold); color: var(--white); border: none;
+    padding: 14px 38px; font-family: 'Jost', sans-serif;
+    font-size: 0.78rem; letter-spacing: 0.14em; text-transform: uppercase;
+    cursor: pointer; text-decoration: none; border-radius: 2px;
+    transition: background 0.3s, transform 0.2s;
+    display: inline-block;
+  }
+  .btn-primary:hover { background: var(--gold-light); color: var(--text); transform: translateY(-2px); }
+  .btn-outline {
+    background: transparent; color: var(--white);
+    border: 1px solid rgba(255,255,255,0.5);
+    padding: 14px 38px; font-family: 'Jost', sans-serif;
+    font-size: 0.78rem; letter-spacing: 0.14em; text-transform: uppercase;
+    cursor: pointer; text-decoration: none; border-radius: 2px;
+    transition: border-color 0.3s, background 0.3s;
+    display: inline-block;
+  }
+  .btn-outline:hover { border-color: var(--white); background: rgba(255,255,255,0.1); }
+
+  .hero-scroll {
+    position: absolute; bottom: 36px; left: 50%; transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: 8px;
+    color: rgba(255,255,255,0.6); font-size: 0.68rem; letter-spacing: 0.18em; text-transform: uppercase;
+    animation: bounce 2s ease-in-out infinite;
+  }
+  .scroll-line { width: 1px; height: 40px; background: rgba(255,255,255,0.4); }
+  @keyframes bounce { 0%,100% { transform: translateX(-50%) translateY(0); } 50% { transform: translateX(-50%) translateY(6px); } }
+
+  /* ── STRIP ── */
+  .strip {
+    background: var(--sea-dark); color: var(--white);
+    display: flex; justify-content: center; flex-wrap: wrap;
+    gap: 0;
+  }
+  .strip-item {
+    padding: 22px 48px;
+    display: flex; align-items: center; gap: 13px;
+    border-right: 1px solid rgba(255,255,255,0.12);
+    font-size: 0.8rem; letter-spacing: 0.08em;
+  }
+  .strip-item:last-child { border-right: none; }
+  .strip-icon { font-size: 1.3rem; opacity: 0.8; }
+
+  /* ── SECTION HEADERS ── */
+  .section-label {
+    font-size: 0.7rem; letter-spacing: 0.22em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 12px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .section-label::after { content: ''; display: block; width: 30px; height: 1px; background: var(--gold); }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.2rem, 4.5vw, 3.4rem);
+    font-weight: 400; line-height: 1.15;
+    color: var(--sea-dark);
+  }
+  .section-title em { font-style: italic; color: var(--sea); }
+
+  /* ── ABOUT ── */
+  .about {
+    padding: 100px 5%;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center;
+    max-width: 1300px; margin: 0 auto;
+  }
+  .about-text p {
+    font-size: 1rem; line-height: 1.85; color: var(--text-muted);
+    margin-bottom: 18px; font-weight: 300;
+  }
+  .about-text p strong { color: var(--text); font-weight: 500; }
+  .about-img-wrap { position: relative; }
+  .about-img-main {
+    width: 100%; aspect-ratio: 4/3; object-fit: cover;
+    border-radius: 2px;
+  }
+  .about-badge {
+    position: absolute; bottom: -24px; left: -24px;
+    background: var(--sea-dark); color: var(--white);
+    padding: 24px 28px; border-radius: 2px;
+    text-align: center;
+  }
+  .about-badge .num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.8rem; font-weight: 300; line-height: 1; display: block;
+  }
+  .about-badge .label { font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase; opacity: 0.75; }
+
+  /* ── AMENITIES ── */
+  .amenities-section {
+    background: var(--sea-dark); padding: 90px 5%; text-align: center;
+  }
+  .amenities-section .section-label { justify-content: center; }
+  .amenities-section .section-label::after { display: none; }
+  .amenities-section .section-title { color: var(--white); margin-bottom: 60px; }
+  .amenities-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 2px; max-width: 1100px; margin: 0 auto;
+  }
+  .amenity-card {
+    background: rgba(255,255,255,0.05);
+    padding: 34px 20px;
+    display: flex; flex-direction: column; align-items: center; gap: 14px;
+    transition: background 0.3s;
+    cursor: default;
+  }
+  .amenity-card:hover { background: rgba(255,255,255,0.1); }
+  .amenity-icon { font-size: 2rem; }
+  .amenity-name { font-size: 0.78rem; letter-spacing: 0.1em; color: rgba(255,255,255,0.8); text-transform: uppercase; }
+
+  /* ── ROOMS ── */
+  .rooms-section { padding: 100px 5%; max-width: 1300px; margin: 0 auto; }
+  .rooms-intro { margin-bottom: 60px; }
+  .rooms-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 28px; }
+  .room-card {
+    background: var(--white); border-radius: 2px; overflow: hidden;
+    box-shadow: 0 4px 30px rgba(0,0,0,0.07);
+    transition: transform 0.35s, box-shadow 0.35s;
+  }
+  .room-card:hover { transform: translateY(-6px); box-shadow: 0 16px 50px rgba(0,0,0,0.13); }
+  .room-img {
+    width: 100%; aspect-ratio: 4/3; object-fit: cover;
+    background: linear-gradient(135deg, var(--sea-light), var(--sea-dark));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 4rem; color: rgba(255,255,255,0.6);
+  }
+  .room-body { padding: 26px; }
+  .room-type { font-size: 0.68rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); margin-bottom: 8px; }
+  .room-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.55rem; font-weight: 400; color: var(--sea-dark); margin-bottom: 10px;
+  }
+  .room-desc { font-size: 0.87rem; line-height: 1.7; color: var(--text-muted); margin-bottom: 20px; }
+  .room-footer { display: flex; align-items: center; justify-content: space-between; }
+  .room-price { font-family: 'Cormorant Garamond', serif; }
+  .room-price .from { font-size: 0.7rem; color: var(--text-muted); display: block; letter-spacing: 0.08em; }
+  .room-price .amount { font-size: 1.9rem; color: var(--sea-dark); line-height: 1; }
+  .room-price .per { font-size: 0.72rem; color: var(--text-muted); }
+  .btn-sm {
+    background: var(--sea); color: var(--white); border: none;
+    padding: 10px 22px; font-family: 'Jost', sans-serif;
+    font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase;
+    cursor: pointer; border-radius: 2px;
+    transition: background 0.3s; text-decoration: none; display: inline-block;
+  }
+  .btn-sm:hover { background: var(--sea-dark); }
+
+  /* ── PRICES TABLE ── */
+  .prices-section {
+    background: var(--sand); padding: 90px 5%;
+  }
+  .prices-inner { max-width: 1100px; margin: 0 auto; }
+  .prices-intro { margin-bottom: 50px; }
+  .price-table { width: 100%; border-collapse: collapse; }
+  .price-table th {
+    background: var(--sea-dark); color: var(--white);
+    padding: 14px 20px; text-align: left;
+    font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 400;
+  }
+  .price-table td { padding: 14px 20px; font-size: 0.88rem; border-bottom: 1px solid rgba(0,0,0,0.06); }
+  .price-table tr:nth-child(even) td { background: rgba(255,255,255,0.5); }
+  .price-table tr:hover td { background: rgba(42,107,124,0.06); }
+  .price-highlight { color: var(--sea-dark); font-weight: 500; font-family: 'Cormorant Garamond', serif; font-size: 1.05rem; }
+  .note { font-size: 0.8rem; color: var(--text-muted); margin-top: 20px; line-height: 1.7; }
+
+  /* ── LOCATION ── */
+  .location-section {
+    padding: 100px 5%;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center;
+    max-width: 1300px; margin: 0 auto;
+  }
+  .location-points { margin-top: 30px; display: flex; flex-direction: column; gap: 14px; }
+  .loc-point {
+    display: flex; align-items: center; gap: 16px;
+    padding: 16px 20px; background: var(--white); border-radius: 2px;
+    box-shadow: 0 2px 15px rgba(0,0,0,0.05);
+    font-size: 0.88rem; color: var(--text-muted);
+  }
+  .loc-icon { font-size: 1.3rem; flex-shrink: 0; }
+  .map-placeholder {
+    background: linear-gradient(135deg, var(--sea-light) 0%, var(--sea-dark) 100%);
+    border-radius: 2px; aspect-ratio: 1; position: relative; overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .map-placeholder iframe {
+    width: 100%; height: 100%; border: none; filter: saturate(0.8);
+  }
+
+  /* ── GALLERY ── */
+  .gallery-section { padding: 100px 5%; background: var(--sand-light); }
+  .gallery-inner { max-width: 1300px; margin: 0 auto; }
+  .gallery-intro { margin-bottom: 50px; }
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: auto auto;
+    gap: 8px;
+  }
+  .gallery-item { overflow: hidden; cursor: pointer; }
+  .gallery-item:first-child { grid-column: span 2; grid-row: span 2; }
+  .gallery-img {
+    width: 100%; height: 100%; min-height: 180px; object-fit: cover;
+    transition: transform 0.55s ease;
+    display: block;
+  }
+  .gallery-item:first-child .gallery-img { min-height: 380px; }
+  .gallery-item:hover .gallery-img { transform: scale(1.05); }
+
+  /* ── CONTACT ── */
+  .contact-section {
+    background: var(--sea-dark); padding: 100px 5%;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 80px;
+    max-width: 1300px; margin: 0 auto 0 auto;
+  }
+  .contact-info .section-title { color: var(--white); margin-bottom: 30px; }
+  .contact-info .section-label { color: var(--gold-light); }
+  .contact-info .section-label::after { background: var(--gold-light); }
+  .contact-detail {
+    display: flex; align-items: flex-start; gap: 16px;
+    margin-bottom: 22px; color: rgba(255,255,255,0.75);
+    font-size: 0.9rem; line-height: 1.6;
+  }
+  .contact-detail .ci { font-size: 1.3rem; margin-top: 2px; flex-shrink: 0; }
+  .contact-detail a { color: var(--gold-light); text-decoration: none; }
+  .contact-detail a:hover { text-decoration: underline; }
+  .contact-form { background: rgba(255,255,255,0.07); padding: 40px; border-radius: 2px; }
+  .form-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.8rem; color: var(--white); font-weight: 400; margin-bottom: 28px;
+  }
+  .form-group { margin-bottom: 18px; }
+  .form-group label { font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255,255,255,0.6); display: block; margin-bottom: 8px; }
+  .form-group input, .form-group textarea, .form-group select {
+    width: 100%; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15);
+    color: var(--white); padding: 12px 16px; font-family: 'Jost', sans-serif; font-size: 0.9rem;
+    border-radius: 2px; outline: none; transition: border-color 0.3s;
+  }
+  .form-group input:focus, .form-group textarea:focus, .form-group select:focus {
+    border-color: var(--gold-light);
+  }
+  .form-group textarea { resize: vertical; min-height: 100px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .form-group select option { background: var(--sea-dark); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #0f2e38; color: rgba(255,255,255,0.5);
+    text-align: center; padding: 30px; font-size: 0.78rem; letter-spacing: 0.06em;
+  }
+  footer a { color: var(--gold-light); text-decoration: none; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    .nav-links { display: none; }
+    .about, .location-section { grid-template-columns: 1fr; gap: 40px; }
+    .contact-section { grid-template-columns: 1fr; gap: 40px; }
+    .gallery-grid { grid-template-columns: 1fr 1fr; }
+    .gallery-item:first-child { grid-column: span 2; }
+    .strip { flex-direction: column; }
+    .strip-item { border-right: none; border-bottom: 1px solid rgba(255,255,255,0.12); justify-content: center; }
+    .about-badge { bottom: -16px; left: -10px; }
+  }
+
+  /* ── SCROLL REVEAL ── */
+  .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.8s ease, transform 0.8s ease; }
+  .reveal.visible { opacity: 1; transform: none; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a class="nav-logo" href="#">🐦 Хотел <span>Чайка</span></a>
+  <ul class="nav-links">
+    <li><a href="#about">За нас</a></li>
+    <li><a href="#rooms">Стаи</a></li>
+    <li><a href="#prices">Цени</a></li>
+    <li><a href="#gallery">Галерия</a></li>
+    <li><a href="#contact">Контакти</a></li>
+    <li><a href="#contact" class="nav-cta">Резервация</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <div class="hero-label">Приморско · Северен плаж · Първа линия</div>
+    <h1>Семеен Хотел<br><em>Чайка</em></h1>
+    <p class="hero-sub">Морска панорама. Семеен уют. Незабравими моменти.</p>
+    <div class="hero-btns">
+      <a href="#contact" class="btn-primary">Резервирайте сега</a>
+      <a href="#rooms" class="btn-outline">Нашите стаи</a>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    Scroll
+  </div>
+</section>
+
+<!-- STRIP -->
+<div class="strip">
+  <div class="strip-item"><span class="strip-icon">🏖️</span> 10 м от морето</div>
+  <div class="strip-item"><span class="strip-icon">🏊</span> Басейн & Бар-басейн</div>
+  <div class="strip-item"><span class="strip-icon">🌅</span> Изглед към морето</div>
+  <div class="strip-item"><span class="strip-icon">📶</span> Безплатен Wi-Fi</div>
+  <div class="strip-item"><span class="strip-icon">❄️</span> Климатик</div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about reveal">
+    <div class="about-text">
+      <div class="section-label">За хотела</div>
+      <h2 class="section-title">Вашият дом<br>на <em>морето</em></h2>
+      <br>
+      <p>Семеен хотел Чайка се намира в <strong>Приморско на първа линия</strong> на Северния плаж — само на <strong>10 метра от бреговата ивица</strong> и на 150 метра от центъра на града.</p>
+      <p>При нас ще се насладите на уникална комбинация от <strong>зашеметяваща морска панорама</strong> и възможността да ползвате басейн и басейн-бар. Събудете се от изгрева на слънцето над морето — незабравима зареждаща гледка.</p>
+      <p>Хотелът разполага с <strong>22 места</strong> в уютни самостоятелни стаи и студиа, оборудвани с всички удобства за комфортна почивка.</p>
+      <br>
+      <a href="#contact" class="btn-primary">Направете запитване</a>
+    </div>
+    <div class="about-img-wrap">
+      <img
+        src="https://static.pochivka.bg/bgstay.com/images/photos/16/16626/new/vip/big_thumb_16626_59.jpg"
+        alt="Семеен хотел Чайка"
+        class="about-img-main"
+        onerror="this.style.background='linear-gradient(135deg,#5fa8bc,#1a4a57)';this.src=''"
+      >
+      <div class="about-badge">
+        <span class="num">22</span>
+        <span class="label">легла</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AMENITIES -->
+<section class="amenities-section reveal">
+  <div class="section-label" style="color:var(--gold-light);justify-content:center;">Удобства</div>
+  <h2 class="section-title" style="color:var(--white);margin-bottom:60px;">Всичко за вашия<br><em style="color:var(--sea-light);">комфорт</em></h2>
+  <div class="amenities-grid">
+    <div class="amenity-card"><span class="amenity-icon">🏊</span><span class="amenity-name">Открит басейн</span></div>
+    <div class="amenity-card"><span class="amenity-icon">🍹</span><span class="amenity-name">Бар-басейн</span></div>
+    <div class="amenity-card"><span class="amenity-icon">🅿️</span><span class="amenity-name">Паркинг</span></div>
+    <div class="amenity-card"><span class="amenity-icon">📶</span><span class="amenity-name">Wi-Fi</span></div>
+    <div class="amenity-card"><span class="amenity-icon">❄️</span><span class="amenity-name">Климатик</span></div>
+    <div class="amenity-card"><span class="amenity-icon">📺</span><span class="amenity-name">Кабелна ТВ</span></div>
+    <div class="amenity-card"><span class="amenity-icon">🧊</span><span class="amenity-name">Хладилник</span></div>
+    <div class="amenity-card"><span class="amenity-icon">☕</span><span class="amenity-name">Кафе машина</span></div>
+    <div class="amenity-card"><span class="amenity-icon">🍳</span><span class="amenity-name">Кухненски кът</span></div>
+    <div class="amenity-card"><span class="amenity-icon">🌿</span><span class="amenity-name">Лятна градина</span></div>
+    <div class="amenity-card"><span class="amenity-icon">🔥</span><span class="amenity-name">Барбекю</span></div>
+    <div class="amenity-card"><span class="amenity-icon">🐾</span><span class="amenity-name">Домашни любимци</span></div>
+  </div>
+</section>
+
+<!-- ROOMS -->
+<section id="rooms">
+  <div class="rooms-section">
+    <div class="rooms-intro reveal">
+      <div class="section-label">Настаняване</div>
+      <h2 class="section-title">Нашите <em>стаи</em></h2>
+    </div>
+    <div class="rooms-grid">
+      <div class="room-card reveal">
+        <div class="room-img" style="background:url('https://static.pochivka.bg/bgstay.com/images/photos/16/16626/new/vip/big_thumb_16626_28.jpg') center/cover">
+        </div>
+        <div class="room-body">
+          <div class="room-type">Стандартна</div>
+          <div class="room-name">Двойна стая<br>с изглед басейн</div>
+          <p class="room-desc">Уютна стая за двама с красив изглед към нашия открит басейн. Оборудвана с тераса, климатик, хладилник и телевизор.</p>
+          <div class="room-footer">
+            <div class="room-price">
+              <span class="from">от</span>
+              <span class="amount">28€</span>
+              <span class="per">/нощ</span>
+            </div>
+            <a href="#contact" class="btn-sm">Резервирай</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="room-card reveal">
+        <div class="room-img" style="background:url('https://static.pochivka.bg/bgstay.com/images/photos/16/16626/new/vip/big_thumb_16626_42.jpg') center/cover">
+        </div>
+        <div class="room-body">
+          <div class="room-type">Лукс</div>
+          <div class="room-name">Двойна стая<br>с изглед море</div>
+          <p class="room-desc">Луксозна стая с фронтален изглед към морето. Насладете се на изгрева директно от вашата тераса.</p>
+          <div class="room-footer">
+            <div class="room-price">
+              <span class="from">от</span>
+              <span class="amount">31€</span>
+              <span class="per">/нощ</span>
+            </div>
+            <a href="#contact" class="btn-sm">Резервирай</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="room-card reveal">
+        <div class="room-img" style="background:url('https://static.pochivka.bg/bgstay.com/images/photos/16/16626/new/vip/big_thumb_16626_30.jpg') center/cover">
+        </div>
+        <div class="room-body">
+          <div class="room-type">Семейна</div>
+          <div class="room-name">Тройна стая<br>3+1 легла</div>
+          <p class="room-desc">Просторна семейна стая с 3+1 легла и фронтален изглед към морето. Идеална за семейства с деца.</p>
+          <div class="room-footer">
+            <div class="room-price">
+              <span class="from">от</span>
+              <span class="amount">36€</span>
+              <span class="per">/нощ</span>
+            </div>
+            <a href="#contact" class="btn-sm">Резервирай</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="room-card reveal">
+        <div class="room-img" style="background:url('https://static.pochivka.bg/bgstay.com/images/photos/16/16626/new/vip/big_thumb_16626_61.jpg') center/cover">
+        </div>
+        <div class="room-body">
+          <div class="room-type">Студио</div>
+          <div class="room-name">Студио<br>с кухненски кът</div>
+          <p class="room-desc">Самостоятелно студио с кухненски кът — перфектен избор за по-дълъг престой или семейства с 4+ члена.</p>
+          <div class="room-footer">
+            <div class="room-price">
+              <span class="from">от</span>
+              <span class="amount">36€</span>
+              <span class="per">/нощ</span>
+            </div>
+            <a href="#contact" class="btn-sm">Резервирай</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICES -->
+<section id="prices" class="prices-section">
+  <div class="prices-inner reveal">
+    <div class="prices-intro">
+      <div class="section-label">Цени 2025</div>
+      <h2 class="section-title">Прозрачни <em>цени</em><br>за всеки сезон</h2>
+    </div>
+    <table class="price-table">
+      <thead>
+        <tr>
+          <th>Тип стая</th>
+          <th>01.05–15.06</th>
+          <th>16.06–15.07</th>
+          <th>16.07–24.08</th>
+          <th>25.08–15.09</th>
+          <th>16.09–31.10</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Двойна — изглед басейн</td>
+          <td class="price-highlight">28 €</td>
+          <td class="price-highlight">36–44 €</td>
+          <td class="price-highlight">55 €</td>
+          <td class="price-highlight">39–46 €</td>
+          <td class="price-highlight">28 €</td>
+        </tr>
+        <tr>
+          <td>Двойна — изглед море</td>
+          <td class="price-highlight">31 €</td>
+          <td class="price-highlight">39–46 €</td>
+          <td class="price-highlight">56 €</td>
+          <td class="price-highlight">41–49 €</td>
+          <td class="price-highlight">31 €</td>
+        </tr>
+        <tr>
+          <td>Тройна 3+1 — фронт море</td>
+          <td class="price-highlight">36 €</td>
+          <td class="price-highlight">46–70 €</td>
+          <td class="price-highlight">80 €</td>
+          <td class="price-highlight">50–70 €</td>
+          <td class="price-highlight">36 €</td>
+        </tr>
+        <tr>
+          <td>Тройна 3+1 — изглед море</td>
+          <td class="price-highlight">33 €</td>
+          <td class="price-highlight">44–61 €</td>
+          <td class="price-highlight">72 €</td>
+          <td class="price-highlight">45–61 €</td>
+          <td class="price-highlight">33 €</td>
+        </tr>
+        <tr>
+          <td>Студио — изглед басейн (4+)</td>
+          <td class="price-highlight">36 €</td>
+          <td class="price-highlight">46–70 €</td>
+          <td class="price-highlight">80 €</td>
+          <td class="price-highlight">51–70 €</td>
+          <td class="price-highlight">36 €</td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="note">* Цените са за цялото помещение на вечер. За потвърждаване на резервация е необходим аванс в размер на 2 нощувки.<br>
+    <strong>Банка ОББ</strong> · IBAN: BG49UBBS78231025085814 · BIC: UBBSBGSF · Валентин Николов Вълчев</p>
+  </div>
+</section>
+
+<!-- LOCATION -->
+<section id="location">
+  <div class="location-section reveal">
+    <div>
+      <div class="section-label">Местоположение</div>
+      <h2 class="section-title">В сърцето на<br><em>Приморско</em></h2>
+      <br>
+      <p style="color:var(--text-muted);line-height:1.8;font-size:0.95rem;">Хотелът се намира на <strong style="color:var(--text)">ул. Бриз 13</strong>, Приморско — на първа линия на Северния плаж.</p>
+      <div class="location-points">
+        <div class="loc-point"><span class="loc-icon">🏖️</span> 10 м от плажа</div>
+        <div class="loc-point"><span class="loc-icon">🏙️</span> 150 м от центъра на Приморско</div>
+        <div class="loc-point"><span class="loc-icon">🎢</span> 900 м от Аква Планет</div>
+        <div class="loc-point"><span class="loc-icon">🐟</span> Ресторанти и механи наблизо</div>
+      </div>
+    </div>
+    <div class="map-placeholder">
+      <iframe
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2936.1!2d27.7442!3d42.2703!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNDLCsDE2JzEzLjEiTiAyN8KwNDQnMzkuMSJF!5e0!3m2!1sbg!2sbg!4v1"
+        allowfullscreen="" loading="lazy"
+        title="Карта на хотела"
+      ></iframe>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery" class="gallery-section">
+  <div class="gallery-inner reveal">
+    <div class="gallery-intro">
+      <div class="section-label">Галерия</div>
+      <h2 class="section-title">Погледнете нашия<br><em>хотел</em></h2>
+    </div>
+    <div class="gallery-grid">
+      <div class="gallery-item">
+        <img src="https://static.pochivka.bg/bgstay.com/images/photos/16/16626/new/vip/pic_16626_24.jpg" alt="Хотел Чайка" class="gallery-img" loading="lazy">
+      </div>
+      <div class="gallery-item">
+        <img src="https://static.pochivka.bg/bgstay.com/images/photos/16/16626/new/vip/big_thumb_16626_59.jpg" alt="Изглед море" class="gallery-img" loading="lazy">
+      </div>
+      <div class="gallery-item">
+        <img src="https://static.pochivka.bg/bgstay.com/images/photos/16/16626/new/vip/big_thumb_16626_28.jpg" alt="Стая" class="gallery-img" loading="lazy">
+      </div>
+      <div class="gallery-item">
+        <img src="https://static.pochivka.bg/bgstay.com/images/photos/16/16626/new/vip/big_thumb_16626_42.jpg" alt="Тераса" class="gallery-img" loading="lazy">
+      </div>
+      <div class="gallery-item">
+        <img src="https://static.pochivka.bg/bgstay.com/images/photos/16/16626/new/vip/big_thumb_16626_30.jpg" alt="Изглед" class="gallery-img" loading="lazy">
+      </div>
+      <div class="gallery-item">
+        <img src="https://static.pochivka.bg/bgstay.com/images/photos/16/16626/new/vip/big_thumb_16626_61.jpg" alt="Басейн" class="gallery-img" loading="lazy">
+      </div>
+      <div class="gallery-item">
+        <img src="https://static.pochivka.bg/bgstay.com/images/photos/16/16626/new/vip/big_thumb_16626_64.jpg" alt="Бар" class="gallery-img" loading="lazy">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-section reveal">
+    <div class="contact-info">
+      <div class="section-label">Контакти</div>
+      <h2 class="section-title" style="color:var(--white);">Свържете се<br><em style="color:var(--sea-light);">с нас</em></h2>
+      <br>
+      <div class="contact-detail">
+        <span class="ci">📍</span>
+        <div>ул. Бриз 13<br>Приморско, България</div>
+      </div>
+      <div class="contact-detail">
+        <span class="ci">📞</span>
+        <div><a href="tel:0886444832">0886 444 832</a></div>
+      </div>
+      <div class="contact-detail">
+        <span class="ci">🏦</span>
+        <div>За резервации — аванс 2 нощувки<br>
+          Банка ОББ · IBAN: BG49UBBS78231025085814<br>
+          BIC: UBBSBGSF</div>
+      </div>
+      <div class="contact-detail">
+        <span class="ci">⏰</span>
+        <div>Отворено: Май – Октомври</div>
+      </div>
+    </div>
+    <div class="contact-form">
+      <div class="form-title">Изпратете запитване</div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Вашето Ime</label>
+          <input type="text" placeholder="Иван Иванов">
+        </div>
+        <div class="form-group">
+          <label>Телефон</label>
+          <input type="tel" placeholder="08XX XXX XXX">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Е-поща</label>
+        <input type="email" placeholder="email@example.com">
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Настаняване</label>
+          <input type="date">
+        </div>
+        <div class="form-group">
+          <label>Напускане</label>
+          <input type="date">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Тип стая</label>
+        <select>
+          <option value="">Изберете тип стая...</option>
+          <option>Двойна стая — изглед басейн</option>
+          <option>Двойна стая — изглед море</option>
+          <option>Тройна 3+1 — фронт море</option>
+          <option>Тройна 3+1 — изглед море</option>
+          <option>Студио с кухненски кът</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Съобщение</label>
+        <textarea placeholder="Допълнителни желания или въпроси..."></textarea>
+      </div>
+      <button class="btn-primary" style="width:100%;padding:16px;" onclick="alert('Благодарим за запитването! Ще се свържем с вас скоро.')">Изпратете запитване</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2025 Семеен Хотел Чайка · Приморско · ул. Бриз 13 · <a href="tel:0886444832">0886 444 832</a></p>
+</footer>
+
+<script>
+// Navbar scroll
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+  navbar.classList.toggle('scrolled', window.scrollY > 60);
+});
+
+// Scroll reveal
+const reveals = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.12 });
+reveals.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
